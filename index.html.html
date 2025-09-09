@@ -53,6 +53,14 @@
             box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
             border: 1px solid #e5e7eb;
         }
+        .message-box {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #34d399;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
     </style>
 </head>
 <body class="text-gray-800">
@@ -71,129 +79,139 @@
             <button id="nav-c" data-section="section-c" class="nav-btn flex-1 md:flex-none text-sm md:text-base font-semibold py-2 px-4 rounded-lg">C: AI Features</button>
             <button id="nav-d" data-section="section-d" class="nav-btn flex-1 md:flex-none text-sm md:text-base font-semibold py-2 px-4 rounded-lg">D: Your Insights</button>
         </nav>
+        
+        <form id="surveyForm">
+            <main id="survey-content">
+                <section id="section-a" class="survey-section space-y-8">
+                    <div class="text-center">
+                        <h2 class="text-2xl font-bold">Section A: About Your Organization</h2>
+                        <p class="text-gray-600 mt-1">This section gathers basic information to help us understand your company's context.</p>
+                    </div>
 
-        <main id="survey-content">
-            <section id="section-a" class="survey-section space-y-8">
-                <div class="text-center">
-                    <h2 class="text-2xl font-bold">Section A: About Your Organization</h2>
-                    <p class="text-gray-600 mt-1">This section gathers basic information to help us understand your company's context.</p>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-8 items-start">
-                    <div class="space-y-6">
-                        <div class="question-card p-6">
-                            <label class="block text-lg font-semibold text-gray-700 mb-2">1. What is your company's primary industry?</label>
-                            <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                <option>Technology</option>
-                                <option>Professional Services</option>
-                                <option>Finance & Insurance</option>
-                                <option>Real Estate & Property Management</option>
-                                <option>Healthcare & Life Sciences</option>
-                                <option>Retail & E-commerce</option>
-                                <option>Manufacturing</option>
-                                <option>Other (please specify)</option>
-                            </select>
+                    <div class="grid md:grid-cols-2 gap-8 items-start">
+                        <div class="space-y-6">
+                            <div class="question-card p-6">
+                                <label class="block text-lg font-semibold text-gray-700 mb-2">1. What is your company's primary industry?</label>
+                                <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option>Technology</option>
+                                    <option>Professional Services</option>
+                                    <option>Finance & Insurance</option>
+                                    <option>Real Estate & Property Management</option>
+                                    <option>Healthcare & Life Sciences</option>
+                                    <option>Retail & E-commerce</option>
+                                    <option>Manufacturing</option>
+                                    <option>Other (please specify)</option>
+                                </select>
+                            </div>
+                            <div class="question-card p-6">
+                                <label class="block text-lg font-semibold text-gray-700 mb-2">2. How many employees does your company have?</label>
+                                 <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option>1-10</option>
+                                    <option>11-50</option>
+                                    <option>51-200</option>
+                                    <option>201-500</option>
+                                    <option>501-1000</option>
+                                    <option>1001-5000</option>
+                                    <option>5001+</option>
+                                </select>
+                            </div>
+                             <div class="question-card p-6">
+                                <label class="block text-lg font-semibold text-gray-700 mb-2">3. What is your company's approximate annual revenue?</label>
+                                <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option>Less than $1M</option>
+                                    <option>$1M - $5M</option>
+                                    <option>$5M - $25M</option>
+                                    <option>$25M - $100M</option>
+                                    <option>$100M - $500M</option>
+                                    <option>More than $500M</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="question-card p-6">
-                            <label class="block text-lg font-semibold text-gray-700 mb-2">2. How many employees does your company have?</label>
-                             <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                <option>1-10</option>
-                                <option>11-50</option>
-                                <option>51-200</option>
-                                <option>201-500</option>
-                                <option>501-1000</option>
-                                <option>1001-5000</option>
-                                <option>5001+</option>
-                            </select>
-                        </div>
-                         <div class="question-card p-6">
-                            <label class="block text-lg font-semibold text-gray-700 mb-2">3. What is your company's approximate annual revenue?</label>
-                            <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                <option>Less than $1M</option>
-                                <option>$1M - $5M</option>
-                                <option>$5M - $25M</option>
-                                <option>$25M - $100M</option>
-                                <option>$100M - $500M</option>
-                                <option>More than $500M</option>
-                            </select>
+                             <h3 class="text-lg font-semibold text-gray-700 mb-2 text-center">Example Data Visualization</h3>
+                             <p class="text-sm text-gray-500 text-center mb-4">The data collected allows for segmentation, as shown in this example for company size.</p>
+                            <div class="chart-container h-96">
+                                <canvas id="firmographicsChart"></canvas>
+                            </div>
                         </div>
                     </div>
-                    <div class="question-card p-6">
-                         <h3 class="text-lg font-semibold text-gray-700 mb-2 text-center">Example Data Visualization</h3>
-                         <p class="text-sm text-gray-500 text-center mb-4">The data collected allows for segmentation, as shown in this example for company size.</p>
-                        <div class="chart-container h-96">
-                            <canvas id="firmographicsChart"></canvas>
+                </section>
+
+                <section id="section-b" class="survey-section hidden space-y-6">
+                    <div class="text-center">
+                        <h2 class="text-2xl font-bold">Section B: Legal Workload</h2>
+                        <p class="text-gray-600 mt-1">Help us understand your current legal documentation and spend.</p>
+                    </div>
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="question-card p-6">
+                            <label for="q4" class="block text-lg font-semibold text-gray-700 mb-2">4. Approximately how many legal documents (e.g., contracts, agreements, NDAs) does your organization handle per month?</label>
+                            <input type="number" id="q4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter a number">
+                        </div>
+                        <div class="question-card p-6">
+                            <label for="q5" class="block text-lg font-semibold text-gray-700 mb-2">5. What is your estimated monthly spend on legal services (including salaries, counsel, and software)?</label>
+                            <input type="text" id="q5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., $10,000">
+                        </div>
+                        <div class="question-card p-6">
+                            <label for="q6" class="block text-lg font-semibold text-gray-700 mb-2">6. What are your top three most common legal document types?</label>
+                            <textarea id="q6" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., NDAs, Master Service Agreements, Vendor Contracts"></textarea>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section id="section-b" class="survey-section hidden space-y-6">
-                <div class="text-center">
-                    <h2 class="text-2xl font-bold">Section B: Legal Workload</h2>
-                    <p class="text-gray-600 mt-1">Help us understand your current legal documentation and spend.</p>
-                </div>
-                <div class="max-w-3xl mx-auto space-y-6">
-                    <div class="question-card p-6">
-                        <label for="q4" class="block text-lg font-semibold text-gray-700 mb-2">4. Approximately how many legal documents (e.g., contracts, agreements, NDAs) does your organization handle per month?</label>
-                        <input type="number" id="q4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter a number">
+                <section id="section-c" class="survey-section hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold">Section C: Evaluating AI Features</h2>
+                        <p class="text-gray-600 mt-1">Rate the importance of each feature on a scale from 1 (Not at all important) to 7 (Extremely important).</p>
+                        <p class="text-sm text-indigo-600 mt-2 font-medium">Click on a rating number for any feature to see the chart update in real-time.</p>
                     </div>
-                    <div class="question-card p-6">
-                        <label for="q5" class="block text-lg font-semibold text-gray-700 mb-2">5. What is your estimated monthly spend on legal services (including salaries, counsel, and software)?</label>
-                        <input type="text" id="q5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., $10,000">
-                    </div>
-                    <div class="question-card p-6">
-                        <label for="q6" class="block text-lg font-semibold text-gray-700 mb-2">6. What are your top three most common legal document types?</label>
-                        <textarea id="q6" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., NDAs, Master Service Agreements, Vendor Contracts"></textarea>
-                    </div>
-                </div>
-            </section>
 
-            <section id="section-c" class="survey-section hidden">
-                <div class="text-center mb-8">
-                    <h2 class="text-2xl font-bold">Section C: Evaluating AI Features</h2>
-                    <p class="text-gray-600 mt-1">Rate the importance of each feature on a scale from 1 (Not at all important) to 7 (Extremely important).</p>
-                    <p class="text-sm text-indigo-600 mt-2 font-medium">Click on a rating number for any feature to see the chart update in real-time.</p>
-                </div>
-
-                <div class="grid lg:grid-cols-2 gap-8 items-start">
-                    <div id="feature-rating-list" class="space-y-4"></div>
-                    <div class="question-card p-4 lg:p-6">
-                        <h3 class="text-lg font-semibold text-gray-700 mb-2 text-center">Your Feature Importance Ratings</h3>
-                        <div class="chart-container">
-                            <canvas id="featuresChart"></canvas>
+                    <div class="grid lg:grid-cols-2 gap-8 items-start">
+                        <div id="feature-rating-list" class="space-y-4"></div>
+                        <div class="question-card p-4 lg:p-6">
+                            <h3 class="text-lg font-semibold text-gray-700 mb-2 text-center">Your Feature Importance Ratings</h3>
+                            <div class="chart-container">
+                                <canvas id="featuresChart"></canvas>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <section id="section-d" class="survey-section hidden">
-                <div class="text-center">
-                    <h2 class="text-2xl font-bold">Section D: Your Insights</h2>
-                    <p class="text-gray-600 mt-1">We'd like to hear from you in your own words.</p>
-                </div>
-                <div class="max-w-3xl mx-auto space-y-6 mt-6">
-                    <div class="question-card p-6">
-                        <label for="q8" class="block text-lg font-semibold text-gray-700 mb-2">8. What is the biggest challenge your company faces with legal documentation and compliance today?</label>
-                        <textarea id="q8" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                <section id="section-d" class="survey-section hidden">
+                    <div class="text-center">
+                        <h2 class="text-2xl font-bold">Section D: Your Insights</h2>
+                        <p class="text-gray-600 mt-1">We'd like to hear from you in your own words.</p>
                     </div>
-                    <div class="question-card p-6">
-                        <label for="q9" class="block text-lg font-semibold text-gray-700 mb-2">9. If an AI product could solve one pain point for you in this area, what would it be?</label>
-                        <textarea id="q9" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    <div class="max-w-3xl mx-auto space-y-6 mt-6">
+                        <div class="question-card p-6">
+                            <label for="q8" class="block text-lg font-semibold text-gray-700 mb-2">8. What is the biggest challenge your company faces with legal documentation and compliance today?</label>
+                            <textarea id="q8" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                        </div>
+                        <div class="question-card p-6">
+                            <label for="q9" class="block text-lg font-semibold text-gray-700 mb-2">9. If an AI product could solve one pain point for you in this area, what would it be?</label>
+                            <textarea id="q9" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                        </div>
+                        <div class="question-card p-6">
+                            <label for="q10" class="block text-lg font-semibold text-gray-700 mb-2">10. Please share any additional comments or insights you have about using AI for legal work.</label>
+                            <textarea id="q10" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                        </div>
+                        <div class="flex justify-center mt-8">
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">Submit Survey</button>
+                        </div>
+                        <div id="submitMessage" class="hidden mt-4 message-box">
+                            Thank you! This is a preview. A real form would now submit your data.
+                        </div>
                     </div>
-                    <div class="question-card p-6">
-                        <label for="q10" class="block text-lg font-semibold text-gray-700 mb-2">10. Please share any additional comments or insights you have about using AI for legal work.</label>
-                        <textarea id="q10" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
-                    </div>
-                </div>
-            </section>
-        </main>
+                </section>
+            </main>
+        </form>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const navButtons = document.querySelectorAll('.nav-btn');
             const sections = document.querySelectorAll('.survey-section');
+            const surveyForm = document.getElementById('surveyForm');
+            const submitMessage = document.getElementById('submitMessage');
 
             const featuresData = [
                 { label: 'Automated contract drafting', rating: 4 },
@@ -230,6 +248,14 @@
                 button.addEventListener('click', () => {
                     showSection(button.dataset.section);
                 });
+            });
+
+            surveyForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    submitMessage.classList.add('hidden');
+                }, 3000);
             });
 
             function renderFirmographicsChart() {
